@@ -12,7 +12,10 @@ const config: QuartzConfig = {
     pageTitleSuffix: "",
     enableSPA: true,
     enablePopovers: true,
-    analytics: null,
+    analytics: {
+      provider: "goatcounter",
+      websiteId: "yizhi-fraud",
+    },
     locale: "en-US",
     baseUrl: "torrent-lake.github.io/fraud-exam2-review",
     ignorePatterns: ["private", "templates", ".obsidian"],
