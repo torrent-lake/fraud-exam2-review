@@ -39,48 +39,56 @@ aliases: [Exam2主页, Fraud Exam 2 MOC]
 
 ## 🧠 全局记忆框架（Exam 2 的"大心智图"）
 
-```
-Fraud Investigation Cycle（舞弊调查循环）
-│
-├─ Ch 7 Theft Act（偷窃行为本身）
-│    • Surveillance 监视
-│    • Invigilation 严控观察
-│    • Physical Evidence 物证
-│    • Electronic Evidence 电子证据
-│
-├─ Ch 8 Concealment（掩盖手段）
-│    • Documentary evidence (manipulation)
-│    • Chain of custody
-│    • Discovery sampling
-│
-├─ Ch 9 Conversion（把赃款变购买力）
-│    • Government / Private / Online / Internet sources
-│    • Net Worth Method 净值法
-│
-└─ Ch 10 Inquiry（问话：最后才 interview 嫌疑人）
-     • 5 stages of crisis
-     • 4 types of questions
-     • Inhibitors vs Facilitators
-     • Signed statements
-     • Fraud reports
+### 🔍 Part 1 · Fraud Investigation Cycle（舞弊调查循环）
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Financial Statement Fraud（财报舞弊）
-│
-├─ Ch 11 基础理论
-│    • Fraud Exposure Rectangle（4 象限）
-│    • Materiality（不同监管者定义）
-│    • FCPA 反海外腐败法
-│
-├─ Ch 12 I/S 舞弊
-│    • Revenue manipulation（时间、金额、虚构）
-│    • Inventory manipulation（虚增、少报 COGS）
-│
-└─ Ch 13 B/S + Disclosure 舞弊
-     • Liability understatement
-     • Asset overstatement
-     • Inadequate disclosure
-     • Short sellers（反面侦探）
+```mermaid
+flowchart TD
+    A["🔍 Fraud Investigation Cycle<br/>舞弊调查循环"]
+    A --> B["<b>Ch 7</b> · Theft Act<br/>偷窃行为本身"]
+    A --> C["<b>Ch 8</b> · Concealment<br/>掩盖手段"]
+    A --> D["<b>Ch 9</b> · Conversion<br/>把赃款变购买力"]
+    A --> E["<b>Ch 10</b> · Inquiry<br/>问话（嫌疑人最后问）"]
+    B --> B1["Surveillance 监视"]
+    B --> B2["Invigilation 严控观察"]
+    B --> B3["Physical Evidence 物证"]
+    B --> B4["Electronic Evidence 电子证据"]
+    C --> C1["Documentary evidence<br/>(manipulation)"]
+    C --> C2["Chain of custody"]
+    C --> C3["Discovery sampling"]
+    D --> D1["Gov / Private / Online /<br/>Internet sources"]
+    D --> D2["Net Worth Method 净值法"]
+    E --> E1["5 stages of crisis"]
+    E --> E2["4 types of questions"]
+    E --> E3["Inhibitors vs Facilitators"]
+    E --> E4["Signed statements"]
+    E --> E5["Fraud reports"]
+    classDef root fill:#284b63,stroke:#1a2f3e,color:#fff,stroke-width:2px
+    classDef chapter fill:#84a59d,stroke:#4a6b62,color:#000,stroke-width:2px
+    class A root
+    class B,C,D,E chapter
+```
+
+### 💼 Part 2 · Financial Statement Fraud（财报舞弊）
+
+```mermaid
+flowchart TD
+    F["💼 Financial Statement Fraud<br/>财报舞弊"]
+    F --> G["<b>Ch 11</b> · 基础理论"]
+    F --> H["<b>Ch 12</b> · I/S 舞弊"]
+    F --> I["<b>Ch 13</b> · B/S + Disclosure"]
+    G --> G1["Fraud Exposure Rectangle<br/>（4 象限）"]
+    G --> G2["Materiality<br/>（不同监管者定义）"]
+    G --> G3["FCPA 反海外腐败法"]
+    H --> H1["Revenue manipulation<br/>（时间 / 金额 / 虚构）"]
+    H --> H2["Inventory manipulation<br/>（虚增 / 少报 COGS）"]
+    I --> I1["Liability understatement"]
+    I --> I2["Asset overstatement"]
+    I --> I3["Inadequate disclosure"]
+    I --> I4["Short sellers（反面侦探）"]
+    classDef root2 fill:#b07156,stroke:#6f4636,color:#fff,stroke-width:2px
+    classDef chapter2 fill:#e9b384,stroke:#b07156,color:#000,stroke-width:2px
+    class F root2
+    class G,H,I chapter2
 ```
 
 ---

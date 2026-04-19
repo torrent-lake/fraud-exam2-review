@@ -98,26 +98,31 @@ aliases: [Ch7, Theft调查, 第七章]
 
 ### 🎯 Figure 7.2 调查路径——同心圆模型（必考）
 
+```mermaid
+flowchart LR
+    L1["🔵 <b>外圈 · 起点</b><br/>Documentary Evidence<br/>公共记录 / 外部文档"]
+    L2["🟢 <b>中圈</b><br/>Co-workers<br/>Routine reviews"]
+    L3["🟠 <b>嫌疑人周边</b><br/>Suspect-adjacent<br/>文档 / 记录"]
+    L4["🔴 <b>最内圈 · 终点</b><br/>SUSPECT INTERVIEW<br/>永远最后"]
+    L1 --> L2 --> L3 --> L4
+    classDef outer fill:#cfe0f4,stroke:#284b63,color:#000,stroke-width:2px
+    classDef middle fill:#b8e0d2,stroke:#4a6b62,color:#000,stroke-width:2px
+    classDef inner fill:#ffd8a8,stroke:#b07156,color:#000,stroke-width:2px
+    classDef suspect fill:#f3a69c,stroke:#8b2e23,color:#000,stroke-width:3px
+    class L1 outer
+    class L2 middle
+    class L3 inner
+    class L4 suspect
 ```
-           ┌─────────────────────────────┐
-           │     外圈：文档/公共记录      │  ← 起点
-           │  (documentary + public)      │
-           │   ┌───────────────────┐      │
-           │   │   中圈：其他员工   │      │
-           │   │  co-workers,       │      │
-           │   │  routine reviews   │      │
-           │   │  ┌─────────────┐   │      │
-           │   │  │ 嫌疑人周边  │   │      │
-           │   │  │ 文档/记录    │   │      │
-           │   │  │  ┌───────┐  │   │      │
-           │   │  │  │ 嫌疑人 │  │   │      │
-           │   │  │  │  面试   │  │   │      │
-           │   │  │  │ (LAST) │  │   │      │
-           │   │  │  └───────┘  │   │      │
-           │   │  └─────────────┘   │      │
-           │   └───────────────────┘      │
-           └─────────────────────────────┘
-```
+
+**4 个同心圈对应的证据层级**：
+
+| 层级 | 内容 | 何时碰 |
+|:---:|------|------|
+| 🔵 外圈 | Documentary evidence、公共记录、外部文档 | **调查起点** |
+| 🟢 中圈 | Co-workers 谈话、routine reviews | 证据积累阶段 |
+| 🟠 内圈 | 嫌疑人周边记录（账户、邮件） | 证据收尾阶段 |
+| 🔴 核心 | **Suspect interview** | **永远最后** |
 
 > [!tip] 老师评价
 > "One of the **best figures in the book**… concentric circles, work from the outside in."
@@ -233,16 +238,29 @@ Slide 11 将 "surveillance **AND** covert" 并列，但重点考 surveillance �
 
 #### 🔄 Figure 7.3 三段式结构（必考）
 
+```mermaid
+flowchart LR
+    P1["⏮ <b>Pre-invigilation</b><br/>（baseline）<br/>正常经营观察<br/>记录：有 fraud 吗？"]
+    P2["🔒 <b>Invigilation period</b><br/>（strict controls）<br/>严控期内观察<br/>建立 fraud-free profile"]
+    P3["⏭ <b>Post-invigilation</b><br/>（比较 baseline）<br/>恢复正常后观察<br/>fraud 会回来吗？"]
+    P1 --> P2 --> P3
+    P1 -.比较.-> P2
+    P3 -.比较.-> P2
+    classDef pre fill:#cfe0f4,stroke:#284b63,color:#000,stroke-width:2px
+    classDef invig fill:#ffe0b3,stroke:#b07156,color:#000,stroke-width:3px
+    classDef post fill:#b8e0d2,stroke:#4a6b62,color:#000,stroke-width:2px
+    class P1 pre
+    class P2 invig
+    class P3 post
 ```
-Pre-invigilation   │  Invigilation period  │  Post-invigilation
-(baseline)          │  (strict controls)    │  (比较 baseline)
-─────────────────── │ ──────────────────── │ ───────────────────
-正常经营观察         │ 严控期内观察 fraud   │ 恢复正常后再观察
-有 fraud?           │ → fraud-free profile │ fraud 回来？
-                    │                       │
-                    ▼                       ▼
-            Compare control period vs non-control period
-```
+
+**期间对比逻辑**：
+
+| 期间 | 目标 | 结果解读 |
+|------|------|---------|
+| **Pre** | 建立 baseline | 记录 fraud 发生模式 |
+| **Invigilation** | 强制 fraud-free | 如果 fraud 消失 → 假设验证 |
+| **Post** | 观察恢复后 | Fraud 回来 → 确认嫌疑人 |
 
 **判定逻辑**：
 - 若 Pre/Post 有 fraud、Invigilation 期没有 → 证实 fraud 存在 + 嫌疑人确实是 perpetrator
@@ -278,25 +296,18 @@ Pre-invigilation   │  Invigilation period  │  Post-invigilation
 
 #### 🔢 Figure 7.4 四步流程（必背）
 
+```mermaid
+flowchart TD
+    S1["<b>Step 1: Secure 锁</b><br/>Legal right to seize + IT 咨询关机<br/>Chain of custody + evidence marking<br/>现场拍照 + 中立证人在场"]
+    S2["<b>Step 2: Clone + CRC 克</b><br/>Bit-for-bit clone + 立即算 CRC/SHA-1<br/>Seal original + 只在 copy 上调查"]
+    S3["<b>Step 3: Manual search 手</b><br/>Browser history / documents / pics<br/>Recycle bin / USB / recent files<br/>Chat logs / email caches"]
+    S4["<b>Step 4: Automated 动</b><br/>Commercial: EnCase, FTK<br/>Open source: Helix, BackTrack"]
+    S1 --> S2 --> S3 --> S4
+    classDef step fill:#cfe0f4,stroke:#284b63,color:#000,stroke-width:2px
+    class S1,S2,S3,S4 step
 ```
-Step 1: Secure the device
-   └─ Legal right to seize? + IT 咨询关机方式 + 
-      chain of custody + evidence marking + 
-      现场拍照 + 中立证人在场
 
-Step 2: Clone the device & calculate CRC
-   └─ Bit-for-bit clone + 立即算 CRC/SHA-1 +
-      Seal original + 只在 copy 上调查
-
-Step 3: Search the device manually
-   └─ Browser history / documents / pics / 
-      recycle bin / USB / recent files / 
-      chat logs / email caches
-
-Step 4: Search using automated procedures
-   └─ Commercial: EnCase, FTK
-      Open source: Helix, BackTrack
-```
+> [!tip] 记忆口诀：**"锁-克-手-动"**
 
 #### 🔐 Step 1 详细（Slide 21）
 - **"Be sure you have the legal right to seize the hardware"** ← 第一要务
