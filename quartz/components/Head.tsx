@@ -97,6 +97,12 @@ export default (() => {
             return resource
           }
         })}
+        {/* Invisible pageview counter via counterapi.dev - no account needed */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.addEventListener('nav',function(){var s=document.body.dataset.slug||'index';var k=s.replace(/[^a-zA-Z0-9-]/g,'-').slice(0,40);fetch('https://api.counterapi.dev/v1/torrent-lake/fraud-total/up',{mode:'no-cors',keepalive:true});fetch('https://api.counterapi.dev/v1/torrent-lake/p-'+k+'/up',{mode:'no-cors',keepalive:true});});`,
+          }}
+        />
       </head>
     )
   }
